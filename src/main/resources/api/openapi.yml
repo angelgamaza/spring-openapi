@@ -1,0 +1,169 @@
+## Metadata ##
+openapi: 3.0.3
+info:
+    title: OpenAPI Example
+    description: An example of OpenAPI Generator with Spring Boot 3.4.4
+    version: 1.0.0
+
+## Servers ##
+servers:
+    - url: https://localhost:8081
+      description: Default server
+
+## Tags section ##
+tags:
+    - name: Example
+      description: Example tag for API endpoints
+
+## Paths ##
+paths:
+    /v1/example:
+        get:
+            summary: Example GET endpoint
+            description: An example of a GET endpoint
+            operationId: get-example
+            tags:
+                - Example
+            responses:
+                '200':
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ResponseDto'
+                '404':
+                    description: Not found
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ErrorDto'
+        post:
+            summary: Example POST endpoint
+            description: An example of a POST endpoint
+            operationId: post-example
+            tags:
+                - Example
+            requestBody:
+                '$ref': '#/components/requestBodies/Body'
+            responses:
+                '200':
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ResponseDto'
+                '404':
+                    description: Not found
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ErrorDto'
+
+    /v1/example/{id}:
+        get:
+            summary: Example GET endpoint for a given ID
+            description: An example of a GET endpoint for a specific ID
+            operationId: get-id-example
+            tags:
+                - Example
+            parameters:
+                - name: id
+                  in: path
+                  description: The ID for the example
+                  required: true
+                  schema:
+                      type: integer
+                      format: int64
+            responses:
+                '200':
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ResponseDto'
+                '404':
+                    description: Not found
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ErrorDto'
+
+    /v1/example/name:
+        get:
+            summary: Example GET endpoint for a given name
+            description: An example of a GET endpoint for a specific name
+            operationId: get-name-example
+            tags:
+                - Example
+            parameters:
+                - name: name
+                  in: query
+                  description: The name for the example
+                  schema:
+                      type: string
+                      maxLength: 20
+            responses:
+                '200':
+                    description: Successful response
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ResponseDto'
+                '404':
+                    description: Not found
+                    content:
+                        application/json:
+                            schema:
+                                '$ref': '#/components/schemas/ErrorDto'
+
+## Components ##
+components:
+    schemas:
+        Body:
+            type: object
+            required:
+                - id
+                - name
+            properties:
+                id:
+                    type: integer
+                    description: An example number
+                    example: 1
+                name:
+                    type: string
+                    description: An example string
+                    example: Example
+                    maxLength: 20
+        ResponseDto:
+            required:
+                - message
+            type: object
+            description: Example success response schema
+            properties:
+                message:
+                    type: string
+                    description: The response message
+                    example: 'Hello world!'
+        ErrorDto:
+            required:
+                - code
+                - message
+            type: object
+            description: Example error response schema
+            properties:
+                code:
+                    type: integer
+                    description: The error code
+                    example: 404
+                message:
+                    type: string
+                    description: The error message
+                    example: The object was not found
+    requestBodies:
+        Body:
+            required: true
+            description: A request body example
+            content:
+                application/json:
+                    schema:
+                        '$ref': '#/components/schemas/Body'

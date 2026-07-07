@@ -18,7 +18,7 @@
     <artifactId>spring-openapi</artifactId>
     <version>1.0.0</version>
     <name>OpenAPI Generator Example</name>
-    <description>Example of the use of OpenAPI Generator with Mavena and Spring Boot.</description>
+    <description>A Spring Boot Project created in order to have an example using the OpenAPI Maven generator.</description>
 
     <!-- Project properties -->
     <properties>

@@ -59,7 +59,7 @@ mvn spring-boot:run
 
 Once the application is running, you can inspect the API at:
 
-- http://localhost:8081/openapi/api/swagger-ui/index.html
+- http://localhost:8080/openapi/api/swagger-ui/index.html
 
 ## 📚 API Reference
 
@@ -77,7 +77,7 @@ The API is defined using OpenAPI 3.0.3 and exposes endpoints under the `/v1/exam
 ### Servers
 
 - **Default Server:**
-    - URL: https://localhost:8081
+    - URL: https://localhost:8080
     - Description: Default server
 
 ### Tags

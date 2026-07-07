@@ -7,7 +7,7 @@ info:
 
 ## Servers ##
 servers:
-    - url: https://localhost:8081
+    - url: https://localhost:8080
       description: Default server
 
 ## Tags section ##
